@@ -40,6 +40,13 @@
 
 1. **Тест перевіряє те, що робить сторінка** — виправлено в https://github.com/yuriivynar/property-workflows/pull/79. Порядок списку задає одна функція `listRuns` (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/src/lib/runs/queries.ts#L18-L19), її викликають і сторінка, і тест AC-TASK-14 (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/src/lib/runs/queries.test.ts#L27). Константний тест AC-TASK-10 прибрано, Cancel у `MarkDoneButton` перевіряє клік у jsdom (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/src/app/runs/%5Bid%5D/mark-done-button.test.tsx#L21), мутант TS-T16 — KILLED.
 2. **Тлумачення «spaces»** — записано в «Власних припущеннях» журналу: https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/docs/spec-reading.md#L85-L86 (https://github.com/yuriivynar/property-workflows/pull/79). Те саме правило для назв шаблонів: https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/docs/spec-reading.md#L147.
-3. **Запис екрана під поточну поведінку** — ще не оновлено; посилання на новий запис додам сюди.
+3. **Запис екрана під поточну поведінку** — новий запис 27.11.2026, 50 с: https://github.com/yuriivynar/2026-quitcode-06-specs-in-practice-hw/blob/ws06/yuriivynar/submissions/property-workflows/ws6-demo.webm. Це автоматичний запис Playwright за сценарієм із рев'ю, сам сценарій лежить поруч: https://github.com/yuriivynar/2026-quitcode-06-specs-in-practice-hw/blob/ws06/yuriivynar/submissions/property-workflows/ws6-demo.mjs. Записано на локальній збірці `main @ 4d13688`, підключеній до бази staging; акаунт `manager.a@example.test`. Сам staging-URL закритий захистом Vercel, а секрету обходу локально немає. Що на записі:
+   - запуск «Tenant move-in»; у виборі виконавця — email, без імен;
+   - дві обов'язкові задачі позначено без підтвердження;
+   - на останній обов'язковій — підтвердження «This cannot be undone» у тому самому рядку, Cancel: задача лишається «to do», запуск — «in progress»;
+   - Confirm: запуск «completed», 3 of 5 done;
+   - список Runs.
+
+   Кожен крок сценарій перевіряє через `expect`. Підписи кроків унизу кадру додає сценарій, у застосунку їх немає.
 
 - Зелений CI на `main @ 4d13688`: https://github.com/yuriivynar/property-workflows/actions/runs/45981475618; smoke проду на тому самому коміті: https://github.com/yuriivynar/property-workflows/actions/runs/45981549148.
