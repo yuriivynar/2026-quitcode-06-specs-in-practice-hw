@@ -6,7 +6,8 @@
 - Команда: property-workflows
 - GitHub-логін: yuriivynar
 - Ваше репо: https://github.com/yuriivynar/property-workflows
-- SHA: 0d3516a2224c0c1cfc8f79a83464a3f093703cd1
+- SHA: 4d13688a7338e6d0a24573460b9ed5ba0129a177
+- SHA на дедлайн: 0d3516a2224c0c1cfc8f79a83464a3f093703cd1 (посилання нижче, закріплені на ньому, показують стан на дедлайн)
 - Репо вимог PM: https://github.com/solomchaak/property-workflows-spec
 - Прод-URL: https://property-workflows-eta.vercel.app
 
@@ -32,3 +33,13 @@
 `/opsx:verify impl-workflow-runs` + власний розбір: https://github.com/yuriivynar/property-workflows/pull/7 (звіт, вердикт по кожній знахідці й виправлення — в описі PR).
 
 План заархівовано в останньому PR задачі, а OpenSpec CLI бачить лише активні зміни, тому процедуру `verify.md` (кроки 4–8) виконав окремий агент без контексту реалізації — на архівних артефактах і канонічних специфікаціях (`skip_specs: true`). Результат: CRITICAL 0, WARNING 3, SUGGESTION 5. Справжні: W1 — за AC-TASK-03 менеджер без задач у запуску після відмови бачив «Run not found» без повідомлення (тест з AC ID і `ac:coverage` були зелені, бо перевіряли відображення коду в текст, а не екран); W2 — форма обрізала NBSP, а база ні (два втілення одного правила розходились на символах, яких не було в тестових даних); W3 — частина написів поза `messages.ts`, всупереч design; S2 — тест, що проходив порожньо, запущений окремо; S3 — незакриті PGlite і OOM при паралельному запуску. Посилення: S1 (FK задача → розділ того самого шаблону). Смак: S4 (форма не зберігає введене після помилки). Хибне: «не git-репо». Висновок: verify ловить розбіжності «AC ↔ екран», «правило в коді ↔ правило в базі» і «код ↔ design», яких не бачать ні тести з AC ID, ні `ac:coverage`; але він не замінює e2e на екрані й плутається в середовищі. Усі справжні знахідки виправлено в PR #7 новою міграцією й тестами.
+
+## Після рев'ю (27.11.2026)
+
+Поле SHA вище — поточний `main` із виправленнями за рев'ю; стан на дедлайн — «SHA на дедлайн».
+
+1. **Тест перевіряє те, що робить сторінка** — виправлено в https://github.com/yuriivynar/property-workflows/pull/79. Порядок списку задає одна функція `listRuns` (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/src/lib/runs/queries.ts#L18-L19), її викликають і сторінка, і тест AC-TASK-14 (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/src/lib/runs/queries.test.ts#L27). Константний тест AC-TASK-10 прибрано, Cancel у `MarkDoneButton` перевіряє клік у jsdom (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/src/app/runs/%5Bid%5D/mark-done-button.test.tsx#L21), мутант TS-T16 — KILLED.
+2. **Тлумачення «spaces»** — записано в «Власних припущеннях» журналу: https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/docs/spec-reading.md#L85-L86 (https://github.com/yuriivynar/property-workflows/pull/79). Те саме правило для назв шаблонів: https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/docs/spec-reading.md#L147.
+3. **Запис екрана під поточну поведінку** — ще не оновлено; посилання на новий запис додам сюди.
+
+- Зелений CI на `main @ 4d13688`: https://github.com/yuriivynar/property-workflows/actions/runs/45981475618; smoke проду на тому самому коміті: https://github.com/yuriivynar/property-workflows/actions/runs/45981549148.
